@@ -51,5 +51,5 @@ This portfolio website includes:
 
 ### 🔧 **1. Clone the Repository**
 ```bash
-git clone https://github.com/samir0560/portfolio.git
-cd PortFolio
+git clone https://github.com/your-username/your-repo.git
+cd your-repo

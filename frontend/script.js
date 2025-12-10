@@ -499,8 +499,12 @@ function initializeApp() {
     // Initialize time
     initializeLiveTime();
     
-    // Initialize theme toggle
-    initializeThemeToggle();
+    // Force dark theme always
+    document.body.classList.add('dark-theme');
+    const loadingScreen = document.getElementById('loadingScreen');
+    if (loadingScreen) {
+        loadingScreen.classList.add('dark-theme');
+    }
     
     // Initialize scroll effects
     initializeScrollEffects();
@@ -621,45 +625,6 @@ function initializeLiveTime() {
     
     updateTime();
     setInterval(updateTime, 1000);
-}
-
-function initializeThemeToggle() {
-    const themeToggle = document.getElementById('themeToggle');
-    const icon = themeToggle?.querySelector('i');
-    const loadingScreen = document.getElementById('loadingScreen');
-    
-    if (themeToggle && icon) {
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            
-            // Update loading screen theme
-            if (loadingScreen) {
-                if (document.body.classList.contains('dark-theme')) {
-                    loadingScreen.classList.add('dark-theme');
-                } else {
-                    loadingScreen.classList.remove('dark-theme');
-                }
-            }
-            
-            if (document.body.classList.contains('dark-theme')) {
-                icon.className = 'fas fa-sun';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.className = 'fas fa-moon';
-                localStorage.setItem('theme', 'light');
-            }
-        });
-        
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            if (loadingScreen) {
-                loadingScreen.classList.add('dark-theme');
-            }
-            icon.className = 'fas fa-sun';
-        }
-    }
 }
 
 function initializeScrollEffects() {

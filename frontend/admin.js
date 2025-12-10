@@ -325,12 +325,11 @@ async function handleProjectSubmit(e) {
         await renderProjectsTable();
         await renderRecentActivity();
         await updateDashboardStats();
-        
-        // Auto-refresh dashboard data
-        setTimeout(async () => {
-            await renderProjectsTable();
-            await updateDashboardStats();
-        }, 1000);
+
+        // Broadcast project update to main website
+        if (window.opener && !window.opener.closed) {
+            window.opener.postMessage({ type: 'dataUpdate' }, '*');
+        }
         
         closeModal();
     } catch (error) {
@@ -363,12 +362,6 @@ async function handleSiteSubmit(e) {
         await renderSitesTable();
         await renderRecentActivity();
         await updateDashboardStats();
-        
-        // Auto-refresh dashboard data
-        setTimeout(async () => {
-            await renderSitesTable();
-            await updateDashboardStats();
-        }, 1000);
         
         // Broadcast site update to main website
         if (window.opener && !window.opener.closed) {
@@ -407,12 +400,11 @@ async function handleSkillSubmit(e) {
         await renderSkillsTable();
         await renderRecentActivity();
         await updateDashboardStats();
-        
-        // Auto-refresh dashboard data
-        setTimeout(async () => {
-            await renderSkillsTable();
-            await updateDashboardStats();
-        }, 1000);
+
+        // Broadcast skill update to main website
+        if (window.opener && !window.opener.closed) {
+            window.opener.postMessage({ type: 'dataUpdate' }, '*');
+        }
         
         closeModal();
     } catch (error) {
